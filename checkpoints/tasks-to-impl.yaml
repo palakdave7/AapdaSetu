@@ -1,0 +1,13 @@
+status: complete
+tasks:
+  - id: foundation
+    status: complete
+  - id: incident-workflows
+    status: complete
+  - id: twilio-integration
+    status: complete
+    caveat: requires deployment credentials for live validation
+  - id: frontend
+    status: complete
+  - id: tests-and-docs
+    status: complete

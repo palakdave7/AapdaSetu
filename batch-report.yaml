@@ -1,0 +1,43 @@
+status: complete
+required_endpoints:
+  - method: GET
+    path: /api/health
+    status: implemented
+  - method: GET
+    path: /api/dashboard
+    status: implemented
+  - method: POST
+    path: /api/incidents
+    status: implemented
+  - method: GET
+    path: /api/incidents
+    status: implemented
+  - method: POST
+    path: /api/incidents/status
+    status: implemented
+  - method: GET
+    path: /api/events
+    status: implemented
+  - method: POST
+    path: /api/voice/token
+    status: implemented
+  - method: POST
+    path: /api/twilio/voice
+    status: implemented
+  - method: WEBSOCKET
+    path: /ws/conversation-relay
+    status: implemented
+endpoint_probes:
+  - method: GET
+    path: /api/health
+    status: 200
+    result: PASS
+tests:
+  backend: "6 passed"
+  frontend: "1 passed"
+  frontend_build: "passed"
+warnings:
+  - severity: MEDIUM
+    message: Live Twilio/Conversation Relay and Gemini calls were not exercised because credentials were not provided.
+  - severity: MEDIUM
+    message: Local/demo persistence uses SQLite unless DATABASE_URL points to PostgreSQL.
